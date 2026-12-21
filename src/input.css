@@ -1,0 +1,8 @@
+/* Origen de los estilos.
+   El navegador no lee este archivo: `npm run build` genera public/assets/css/styles.css.
+   Cambia --color-brand cuando definamos la identidad visual. */
+@import "tailwindcss" source("../public");
+
+@theme {
+  --color-brand: #92400e;
+}

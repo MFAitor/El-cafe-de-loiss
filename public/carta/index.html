@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Carta digital del establecimiento.">
+    <title>Carta · Nombre del establecimiento</title>
+    <link rel="stylesheet" href="/assets/css/styles.css">
+  </head>
+  <body class="min-h-screen bg-stone-100 text-stone-900 antialiased">
+    <header class="border-b border-stone-200 bg-white">
+      <div class="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
+        <a href="/" class="min-w-0 text-base font-semibold leading-tight">Nombre del establecimiento</a>
+        <nav class="flex shrink-0 gap-4 text-sm" aria-label="Secciones">
+          <a href="/" class="text-stone-600">Inicio</a>
+          <a href="/carta/" class="font-medium" aria-current="page">Carta</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-4 pb-10 pt-6">
+      <h1 class="text-3xl font-semibold tracking-tight">Carta</h1>
+
+      <div id="barra-categorias" class="sticky top-0 z-10 -mx-4 mt-4 hidden border-b border-stone-200 bg-stone-100/95 px-4 py-3 backdrop-blur">
+        <nav id="categorias" class="flex gap-2 overflow-x-auto" aria-label="Categorías"></nav>
+      </div>
+
+      <div id="menu" class="mt-4 space-y-8">
+        <noscript>
+          <p class="rounded-2xl bg-white p-6 text-center text-sm leading-relaxed text-stone-600 shadow-sm">
+            La carta necesita JavaScript para mostrarse.
+          </p>
+        </noscript>
+      </div>
+    </main>
+
+    <script type="module" src="/assets/js/menu.js"></script>
+  </body>
+</html>
