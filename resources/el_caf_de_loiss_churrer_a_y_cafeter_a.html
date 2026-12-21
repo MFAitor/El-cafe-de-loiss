@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Café de Loiss | Churrería y Cafetería Artesanal en Culleredo</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fraunces (títulos cálidos) y Inter (lectura muy clara) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons para iconos limpios y amigables -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        crema: '#FAF6F0',
+                        cremaOscuro: '#F2EBE0',
+                        chocolate: '#3E2723',
+                        chocolateSuave: '#5D4037',
+                        caramelo: '#C87D32',
+                        carameloHover: '#A96524',
+                        salvia: '#6B8E6E',
+                        salviaClaro: '#EEF4EE',
+                    },
+                    fontFamily: {
+                        serif: ['"Fraunces"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Detalles sutiles artesanales */
+        body {
+            background-color: #FAF6F0;
+            color: #3E2723;
+        }
+        .polaroid {
+            background: #ffffff;
+            padding: 12px 12px 42px 12px;
+            box-shadow: 0 12px 30px -10px rgba(62, 39, 35, 0.18);
+            transform: rotate(-1.5deg);
+            transition: transform 0.3s ease;
+        }
+        .polaroid:hover {
+            transform: rotate(0deg) scale(1.01);
+        }
+        .tab-active {
+            background-color: #3E2723;
+            color: #FAF6F0;
+        }
+        .tab-inactive {
+            background-color: #ffffff;
+            color: #3E2723;
+            border: 1px solid #E5DACD;
+        }
+        .tab-inactive:hover {
+            background-color: #F2EBE0;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-caramelo selection:text-white">
+
+    <!-- 1. Cabecera / Navegación fija -->
+    <header class="sticky top-0 z-50 bg-crema/95 backdrop-blur-md border-b border-chocolate/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo / Nombre -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-full bg-chocolate text-crema flex items-center justify-center shadow-sm group-hover:bg-caramelo transition-colors">
+                        <i data-lucide="coffee" class="w-6 h-6"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serif font-bold text-xl leading-tight text-chocolate">El Café de Loiss</span>
+                        <span class="text-xs font-medium text-caramelo tracking-wide uppercase">Churrería · Culleredo</span>
+                    </div>
+                </a>
+
+                <!-- Menú Escritorio -->
+                <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-chocolateSuave">
+                    <a href="#inicio" class="hover:text-caramelo transition-colors">Inicio</a>
+                    <a href="#encargos" class="hover:text-caramelo transition-colors">Encargos</a>
+                    <a href="#carta" class="hover:text-caramelo transition-colors">Carta</a>
+                    <a href="#nosotros" class="hover:text-caramelo transition-colors">Nosotros</a>
+                    <a href="#pet-friendly" class="hover:text-salvia transition-colors flex items-center gap-1">
+                        <i data-lucide="paw-print" class="w-4 h-4"></i> Pet Friendly
+                    </a>
+                    <a href="#ubicacion" class="hover:text-caramelo transition-colors">Mapa</a>
+                </nav>
+
+                <!-- Botón destacado Llamar / Encargos -->
+                <div class="hidden sm:flex items-center gap-3">
+                    <a href="tel:+34600000000" class="inline-flex items-center gap-2 bg-caramelo hover:bg-carameloHover text-white font-semibold text-sm px-5 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all">
+                        <i data-lucide="phone-call" class="w-4 h-4"></i>
+                        <span>Encargos / Llamar</span>
+                    </a>
+                </div>
+
+                <!-- Botón Menú Móvil -->
+                <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2 rounded-xl text-chocolate hover:bg-cremaOscuro transition-colors">
+                    <i data-lucide="menu" class="w-7 h-7"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-chocolate/10 px-4 pt-3 pb-6 shadow-xl">
+            <div class="flex flex-col space-y-2 text-base font-medium">
+                <a href="#inicio" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-crema">Inicio</a>
+                <a href="#encargos" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-crema">Contacto y Encargos</a>
+                <a href="#carta" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-crema">Nuestra Carta</a>
+                <a href="#nosotros" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-crema">Sobre Loiss</a>
+                <a href="#pet-friendly" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-salviaClaro text-salvia flex items-center gap-2">
+                    <i data-lucide="paw-print" class="w-5 h-5"></i> Espacio Pet Friendly
+                </a>
+                <a href="#ubicacion" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-crema">Dónde estamos y Horario</a>
+                <div class="pt-2">
+                    <a href="tel:+34600000000" class="w-full inline-flex justify-center items-center gap-2 bg-caramelo text-white font-semibold px-5 py-3.5 rounded-2xl shadow-md">
+                        <i data-lucide="phone-call" class="w-5 h-5"></i>
+                        Llamar para encargar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. Portada (Hero) -->
+        <section id="inicio" class="relative overflow-hidden py-12 sm:py-20 lg:py-24">
+            <!-- Decoración suave de fondo -->
+            <div class="absolute -top-24 -right-24 w-96 h-96 bg-caramelo/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute bottom-0 -left-24 w-80 h-80 bg-salvia/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    <!-- Texto principal -->
+                    <div class="lg:col-span-7 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-caramelo/25 text-caramelo text-sm font-semibold mb-6 shadow-sm">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            <span>Artesanal · En Culleredo / A Coruña</span>
+                        </div>
+                        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-chocolate leading-[1.15] mb-6">
+                            El sabor casero de toda la vida, <span class="text-caramelo italic">recién hecho</span> cada mañana.
+                        </h1>
+                        <p class="text-lg sm:text-xl text-chocolateSuave leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+                            Churros crujientes hechos al momento, chocolate a la taza espeso y buen café en un ambiente familiar donde todos (incluidos tus peludos) sois bienvenidos.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                            <a href="#carta" class="inline-flex items-center justify-center gap-2 bg-chocolate hover:bg-chocolateSuave text-crema font-semibold text-base px-8 py-4 rounded-2xl shadow-lg hover:shadow-xl transition-all">
+                                <i data-lucide="utensils" class="w-5 h-5"></i>
+                                Ver la carta
+                            </a>
+                            <a href="#encargos" class="inline-flex items-center justify-center gap-2 bg-caramelo hover:bg-carameloHover text-white font-semibold text-base px-8 py-4 rounded-2xl shadow-lg hover:shadow-xl transition-all">
+                                <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                                Hacer un encargo
+                            </a>
+                        </div>
+                        <!-- Pequeños distintivos de confianza -->
+                        <div class="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-sm text-chocolateSuave font-medium">
+                            <span class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-caramelo"></i> Masa 100% artesanal</span>
+                            <span class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-caramelo"></i> Encargos para llevar</span>
+                            <span class="flex items-center gap-1.5"><i data-lucide="paw-print" class="w-4 h-4 text-salvia"></i> Pet Friendly</span>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta visual evocadora -->
+                    <div class="lg:col-span-5">
+                        <div class="relative max-w-md mx-auto">
+                            <div class="bg-white p-3 rounded-[2rem] shadow-2xl border border-chocolate/5">
+                                <div class="relative rounded-[1.5rem] overflow-hidden aspect-[4/4.3] bg-cremaOscuro">
+                                    <img 
+                                        src="https://images.unsplash.com/photo-1624371414361-e670edf4898d?auto=format&fit=crop&w=900&q=80" 
+                                        alt="Churros recién hechos con chocolate caliente en El Café de Loiss"
+                                        class="w-full h-full object-cover"
+                                        onerror="this.src='https://placehold.co/600x650/3E2723/FAF6F0?text=El+Caf%C3%A9+de+Loiss+Churros'"
+                                    >
+                                    <!-- Etiqueta flotante cálida -->
+                                    <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-sm rounded-2xl p-4 shadow-lg flex items-center gap-3.5">
+                                        <div class="w-12 h-12 rounded-xl bg-caramelo/15 text-caramelo flex items-center justify-center shrink-0">
+                                            <i data-lucide="clock" class="w-6 h-6"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-serif font-bold text-chocolate text-base leading-snug">Recién hechos cada día</p>
+                                            <p class="text-xs text-chocolateSuave">Desayunos en el local o para llevar a casa.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Contacto Rápido y Encargos (MUY VISIBLE) -->
+        <section id="encargos" class="py-16 bg-cremaOscuro border-y border-chocolate/10">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-caramelo font-semibold text-sm uppercase tracking-wider">Fácil y directo</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-chocolate mt-2 mb-3">Contacto rápido y Encargos</h2>
+                    <p class="text-chocolateSuave text-base sm:text-lg">
+                        ¿Tienes una celebración, desayuno de oficina o simplemente no quieres esperar el fin de semana? Escríbenos o llámanos y te lo preparamos.
+                    </p>
+                </div>
+
+                <!-- 3 Tarjetas grandes y fáciles de pulsar en móvil -->
+                <div class="grid md:grid-cols-3 gap-5 mb-8">
+                    <!-- Teléfono -->
+                    <a href="tel:+34600000000" class="group bg-white rounded-3xl p-6 shadow-sm hover:shadow-xl border border-chocolate/5 hover:border-caramelo/40 transition-all flex flex-col items-center text-center">
+                        <div class="w-16 h-16 rounded-2xl bg-caramelo/15 text-caramelo flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="phone" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="font-serif font-bold text-xl text-chocolate mb-1">Llámanos</h3>
+                        <p class="text-sm text-chocolateSuave mb-3">Atención directa para dudas y encargos rápidos.</p>
+                        <!-- EDITA AQUÍ EL TELÉFONO REAL -->
+                        <span class="mt-auto inline-flex items-center gap-2 text-caramelo font-bold text-lg">
+                            600 000 000 <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </span>
+                    </a>
+
+                    <!-- WhatsApp -->
+                    <a href="https://wa.me/34600000000?text=Hola%20Loiss!%20Me%20gustar%C3%ADa%20hacer%20un%20encargo%20de%20churros." target="_blank" rel="noopener noreferrer" class="group bg-white rounded-3xl p-6 shadow-sm hover:shadow-xl border border-chocolate/5 hover:border-green-500/40 transition-all flex flex-col items-center text-center">
+                        <div class="w-16 h-16 rounded-2xl bg-green-100 text-green-700 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="message-circle" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="font-serif font-bold text-xl text-chocolate mb-1">WhatsApp Encargos</h3>
+                        <p class="text-sm text-chocolateSuave mb-3">La forma más cómoda de reservar tu pedido con antelación.</p>
+                        <span class="mt-auto inline-flex items-center gap-2 text-green-700 font-bold text-base bg-green-50 px-4 py-2 rounded-full">
+                            Enviar mensaje <i data-lucide="send" class="w-4 h-4"></i>
+                        </span>
+                    </a>
+
+                    <!-- Instagram -->
+                    <a href="https://www.instagram.com/elcafedeloiss/" target="_blank" rel="noopener noreferrer" class="group bg-white rounded-3xl p-6 shadow-sm hover:shadow-xl border border-chocolate/5 hover:border-pink-400/40 transition-all flex flex-col items-center text-center">
+                        <div class="w-16 h-16 rounded-2xl bg-pink-100 text-pink-700 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="instagram" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="font-serif font-bold text-xl text-chocolate mb-1">Instagram</h3>
+                        <p class="text-sm text-chocolateSuave mb-3">Mira los dulces del día, novedades y nuestro día a día.</p>
+                        <span class="mt-auto inline-flex items-center gap-2 text-pink-700 font-bold text-base">
+                            @elcafedeloiss <i data-lucide="external-link" class="w-4 h-4"></i>
+                        </span>
+                    </a>
+                </div>
+
+                <!-- Explicación sencilla de cómo funcionan los encargos -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-caramelo/20 shadow-sm flex flex-col md:flex-row items-center gap-6">
+                    <div class="w-14 h-14 rounded-2xl bg-chocolate text-crema flex items-center justify-center shrink-0">
+                        <i data-lucide="calendar-heart" class="w-7 h-7"></i>
+                    </div>
+                    <div class="flex-1 text-center md:text-left">
+                        <h3 class="font-serif font-bold text-xl text-chocolate mb-1">¿Cómo funcionan los encargos?</h3>
+                        <p class="text-chocolateSuave text-sm sm:text-base leading-relaxed">
+                            Preparamos pedidos para <strong>desayunos en casa, cumpleaños, empresas y fines de semana</strong>. Solo dinos qué necesitas y a qué hora pasas a recogerlo (recomendamos avisar con un día de antelación para que esté recién hecho a tu hora exacta).
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Carta de Productos con pestañas -->
+        <section id="carta" class="py-16 sm:py-20">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-caramelo font-semibold text-sm uppercase tracking-wider">Hecho con cariño</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-chocolate mt-2 mb-3">Nuestra Carta</h2>
+                    <p class="text-chocolateSuave text-base sm:text-lg">
+                        Precios orientativos para que sepas qué pedir. Pregúntanos en el mostrador por nuestros dulces de temporada.
+                    </p>
+                </div>
+
+                <!-- Botones de Categorías -->
+                <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-10" role="tablist">
+                    <button onclick="cambiarCategoria('churros')" id="tab-churros" class="tab-btn tab-active px-5 py-2.5 rounded-full text-sm sm:text-base font-semibold transition-all shadow-sm flex items-center gap-2">
+                        <i data-lucide="flame" class="w-4 h-4"></i> Churros y Porras
+                    </button>
+                    <button onclick="cambiarCategoria('bebidas')" id="tab-bebidas" class="tab-btn tab-inactive px-5 py-2.5 rounded-full text-sm sm:text-base font-semibold transition-all flex items-center gap-2">
+                        <i data-lucide="coffee" class="w-4 h-4"></i> Chocolate y Cafés
+                    </button>
+                    <button onclick="cambiarCategoria('dulces')" id="tab-dulces" class="tab-btn tab-inactive px-5 py-2.5 rounded-full text-sm sm:text-base font-semibold transition-all flex items-center gap-2">
+                        <i data-lucide="croissant" class="w-4 h-4"></i> Dulces y Tostadas
+                    </button>
+                    <button onclick="cambiarCategoria('packs')" id="tab-packs" class="tab-btn tab-inactive px-5 py-2.5 rounded-full text-sm sm:text-base font-semibold transition-all flex items-center gap-2">
+                        <i data-lucide="package" class="w-4 h-4"></i> Packs Encargos
+                    </button>
+                </div>
+
+                <!-- Contenido dinámico de la carta -->
+                <div id="menu-churros" class="menu-panel grid sm:grid-cols-2 gap-4">
+                    <div class="bg-white rounded-2xl p-5 border border-chocolate/10 shadow-sm flex justify-between items-start gap-4">
+                        <div>
+                            <h3 class="font-serif font-bold text-lg text-chocolate">Media ración de churros</h3>
+                            <p class="text-sm text-chocolateSuave mt-1">3 churros recién hechos, crujientes y con azúcar al gusto.</p>
+                        </div>
+                        <span class="font-bold text-caramelo text-lg shrink-0">1,80 €</span>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 border border-chocolate/10 shadow-sm flex justify-between items-start gap-4">
+                        <div>
+                            <h3 class="font-serif font-bold text-lg text-chocolate">Ración de churros</h3>
+                            <p class="text-sm text-chocolateSuave mt-1">6 churros artesanales de la casa.</p>
+                        </div>
+                        <span class="font-bold text-caramelo text-lg shrink-0">3,20 €</span>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 border border-chocolate/10 shadow-sm flex justify-between items-start gap-4">
+                        <div>
+                            <h3 class="font-serif font-bold text-lg text-chocolate">Docena para llevar</h3>
+                            <p class="text-sm text-chocolateSuave mt-1">12 churros calentitos en bolsa de papel artesanal.</p>
+                        </div>
+                        <span class="font-bold text-caramelo text-lg shrink-0">6,00 €</span>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 border border-chocolate/10 shadow-sm flex justify-between items-start gap-4">
+                        <div>
+                            <h3 class="font-serif font-bold text-lg text-chocolate">Porra artesanal</h3>
+                            <p class="text-sm text-chocolateSuave mt-1">Esponjosa por dentro y dorada por fuera (por unidad).</p>
+                        </div>
+                        <span class="font-bold text-caramelo text-lg shrink-0">1,10 €</span>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 border border-chocolate/10 shadow-sm flex justify-between items-start gap-4 sm:col-span-2">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h3 class="font-serif font-bold text-lg text-chocolate">Churros bañados en chocolate</h3>
+                                <span class="text-xs bg-caramelo/15 text-caramelo font-bold px-2.5 py-0.5 rounded-full">Favorito</span>
+                            </div>
+                            <p class="text-sm text-chocolateSuave mt-1">Ración de churros con baño de chocolate negro o con leche. ¡Irresistibles!</p>
+                        </div>
+                        <span class="font-bold text-caramelo text-lg shrink-0">4,20 €</span>
+                    </div>
+                </div>
+
+                <div id="menu-bebidas" class="menu-panel hidden grid sm:grid-cols-2 gap-4">
+                    <div class="bg-white rounded-2xl p-5 border border-chocolate/10 shadow-sm flex justify-between items-start gap-4">
+                        <div>
+                            <h3 class="font-serif font-bold text-lg text-chocolate">Chocolate a la taza casero</h3>
+                            <p class="text-sm text-chocolateSuave mt-1">Espeso, intenso y servido bien caliente. El compañero perfecto.</p>
+                        </div>
+                        <span class="font-bold text-caramelo text-lg shrink-0">2,60 €</span>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 border border-chocolate/10 shadow-sm flex justify-between items-start gap-4">
+                        <div>
+                            <h3 class="font-serif font-bold text-lg text-chocolate">Café con leche</h3>
+                            <p class="text-sm text-chocolateSuave mt-1">Tueste natural con leche entera, sin lactosa o bebida vegetal.</p>
+                        </div>
+                        <span class="font-bold text-caramelo text-lg shrink-0">1,60 €</span>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 border border-chocolate/10 shadow-sm flex justify-between items-start gap-4">
+                        <div>
+                            <h3 class="font-serif font-bold text-lg text-chocolate">ColaCao o Cacao caliente</h3>
+                            <p class="text-sm text-chocolateSuave mt-1">Clásico de siempre, ideal para los más pequeños.</p>
+                        </div>
+                        <span class="font-bold text-caramelo text-lg shrink-0">1,90 €</span>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 border border-chocolate/10 shadow-sm flex justify-between items-start gap-4">
+                        <div>
+                            <h3 class="font-serif font-bold text-lg text-chocolate">Tés e Infusiones</h3>
+                            <p class="text-sm text-chocolateSuave mt-1">Manzanilla, poleo menta, té verde, té rojo o frutos del bosque.</p>
+                        </div>
+                        <span class="font-bold text-caramelo text-lg shrink-0">1,60 €</span>
+                    </div>
+                </div>
+
+                <div id="menu-dulces" class="menu-panel hidden grid sm:grid-cols-2 gap-4">
+                    <div class="bg-white rounded-2xl p-5 border border-chocolate/10 shadow-sm flex justify-between items-start gap-4">
+                        <div>
+                            <h3 class="font-serif font-bold text-lg text-chocolate">Tostadas artesanas</h3>
+                            <p class="text-sm text-chocolateSuave mt-1">Pan gallego con mantequilla y mermelada, o aceite y tomate rallado.</p>
+                        </div>
+                        <span class="font-bold text-caramelo text-lg shrink-0">2,20 €</span>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 border border-chocolate/10 shadow-sm flex justify-between items-start gap-4">
+                        <div>
+                            <h3 class="font-serif font-bold text-lg text-chocolate">Bizcocho casero de la casa</h3>
+                            <p class="text-sm text-chocolateSuave mt-1">Porción generosa de bizcocho tierno recién horneado.</p>
+                        </div>
+                        <span class="font-bold text-caramelo text-lg shrink-0">2,50 €</span>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 border border-chocolate/10 shadow-sm flex justify-between items-start gap-4">
+                        <div>
+                            <h3 class="font-serif font-bold text-lg text-chocolate">Croissant a la plancha</h3>
+                            <p class="text-sm text-chocolateSuave mt-1">Doradito y con un toque de mantequilla o mermelada.</p>
+                        </div>
+                        <span class="font-bold text-caramelo text-lg shrink-0">1,90 €</span>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 border border-chocolate/10 shadow-sm flex justify-between items-start gap-4">
+                        <div>
+                            <h3 class="font-serif font-bold text-lg text-chocolate">Bollería variada del día</h3>
+                            <p class="text-sm text-chocolateSuave mt-1">Napolitanas, cañas y dulces que van saliendo del horno.</p>
+                        </div>
+                        <span class="font-bold text-caramelo text-lg shrink-0">Desde 1,70 €</span>
+                    </div>
+                </div>
+
+                <div id="menu-packs" class="menu-panel hidden grid sm:grid-cols-2 gap-4">
+                    <div class="bg-white rounded-2xl p-6 border-2 border-caramelo/25 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start gap-3 mb-2">
+                                <h3 class="font-serif font-bold text-xl text-chocolate">Pack Desayuno Familiar</h3>
+                                <span class="font-bold text-caramelo text-xl shrink-0">14,50 €</span>
+                            </div>
+                            <p class="text-sm text-chocolateSuave leading-relaxed">
+                                Ideal para 4 personas: 1 docena de churros + 4 porras + 1 litro de chocolate caliente casero para llevar.
+                            </p>
+                        </div>
+                        <a href="#encargos" class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-caramelo hover:underline">
+                            Encargar este pack <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 border-2 border-caramelo/25 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start gap-3 mb-2">
+                                <h3 class="font-serif font-bold text-xl text-chocolate">Caja de Oficina / Eventos</h3>
+                                <span class="font-bold text-caramelo text-xl shrink-0">Consultar</span>
+                            </div>
+                            <p class="text-sm text-chocolateSuave leading-relaxed">
+                                Dos o tres docenas de churros, surtido de bollería y termos de chocolate o café listos para compartir.
+                            </p>
+                        </div>
+                        <a href="#encargos" class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-caramelo hover:underline">
+                            Pedir presupuesto rápido <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Sobre el dueño (Nuestra historia) -->
+        <section id="nosotros" class="py-16 sm:py-20 bg-white border-y border-chocolate/10">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid md:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    <!-- Espacio Polaroid para foto del dueño o del local -->
+                    <div class="md:col-span-5 flex justify-center">
+                        <div class="polaroid w-full max-w-xs sm:max-w-sm">
+                            <div class="aspect-[4/4.5] overflow-hidden bg-cremaOscuro rounded-sm">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=700&q=80" 
+                                    alt="Loiss atendiendo con una sonrisa en su cafetería y churrería"
+                                    class="w-full h-full object-cover"
+                                    onerror="this.src='https://placehold.co/500x560/FAF6F0/3E2723?text=Foto+de+Loiss+%2F+Local'"
+                                >
+                            </div>
+                            <p class="font-serif italic text-center text-chocolate text-base mt-4">
+                                "Aquí siempre hay un café calentito esperando."
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Texto cercano -->
+                    <div class="md:col-span-7 text-center md:text-left">
+                        <span class="text-caramelo font-semibold text-sm uppercase tracking-wider">Nuestra historia</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-chocolate mt-2 mb-5">Detrás de la barra está Loiss</h2>
+                        <div class="space-y-4 text-chocolateSuave text-base sm:text-lg leading-relaxed">
+                            <p>
+                                <strong>El Café de Loiss</strong> nació con una idea muy sencilla: recuperar el trato cercano de la cafetería de barrio de toda la vida, donde te llaman por tu nombre y saben cómo te gusta el café.
+                            </p>
+                            <p>
+                                Cada mañana empieza pronto preparando la masa tradicional con cariño y paciencia, para que tanto los churros como el chocolate a la taza tengan ese sabor casero que recuerda a los domingos en familia.
+                            </p>
+                            <p>
+                                Queremos que te sientas como en casa, tanto si vienes a desayunar con calma como si pasas un segundo a recoger tu bolsa de churros calentitos.
+                            </p>
+                        </div>
+                        <div class="mt-6 flex items-center justify-center md:justify-start gap-3">
+                            <div class="h-px w-10 bg-caramelo"></div>
+                            <span class="font-serif font-semibold text-chocolate">Loiss y familia · Culleredo</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Espacio Pet Friendly -->
+        <section id="pet-friendly" class="py-14 sm:py-16 bg-salviaClaro border-b border-salvia/20">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-white rounded-[2rem] p-8 sm:p-10 shadow-sm border border-salvia/25 flex flex-col sm:flex-row items-center gap-6 sm:gap-8 text-center sm:text-left">
+                    <div class="w-20 h-20 rounded-full bg-salvia/15 text-salvia flex items-center justify-center shrink-0">
+                        <i data-lucide="paw-print" class="w-10 h-10"></i>
+                    </div>
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-salvia/15 text-salvia text-xs font-bold uppercase tracking-wider mb-2">
+                            100% Pet Friendly
+                        </span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-chocolate mb-2">¡Tus mascotas son bienvenidas!</h2>
+                        <p class="text-chocolateSuave text-base leading-relaxed">
+                            Sabemos que son uno más de la familia. Cuando salgas a pasear, no te quedes fuera: en <strong>El Café de Loiss</strong> siempre tenemos un cuenco con <strong>agua fresca</strong> y muchos mimos preparados para nuestros clientes de cuatro patas.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Ubicación y Horarios (Mapa + Enlace a Google Maps) -->
+        <section id="ubicacion" class="py-16 sm:py-20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-caramelo font-semibold text-sm uppercase tracking-wider">Ven a vernos</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-chocolate mt-2 mb-3">Dónde estamos y Horario</h2>
+                    <p class="text-chocolateSuave text-base sm:text-lg">
+                        Te esperamos en Culleredo con el aroma de los churros recién hechos.
+                    </p>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+                    <!-- Columna Información -->
+                    <div class="lg:col-span-5 bg-white rounded-3xl p-7 sm:p-8 shadow-sm border border-chocolate/10 flex flex-col justify-between gap-8">
+                        <div class="space-y-6">
+                            <!-- Dirección -->
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-caramelo/15 text-caramelo flex items-center justify-center shrink-0">
+                                    <i data-lucide="map-pin" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-serif font-bold text-lg text-chocolate">Dirección</h3>
+                                    <!-- EDITA AQUÍ LA DIRECCIÓN EXACTA -->
+                                    <p class="text-chocolateSuave text-sm sm:text-base mt-0.5 leading-relaxed">
+                                        El Café de Loiss<br>
+                                        Culleredo, A Coruña, Galicia
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Horarios -->
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-caramelo/15 text-caramelo flex items-center justify-center shrink-0">
+                                    <i data-lucide="clock" class="w-5 h-5"></i>
+                                </div>
+                                <div class="w-full">
+                                    <h3 class="font-serif font-bold text-lg text-chocolate mb-2">Horario habitual</h3>
+                                    <ul class="space-y-1.5 text-sm sm:text-base text-chocolateSuave">
+                                        <li class="flex justify-between gap-4 border-b border-chocolate/5 pb-1">
+                                            <span>Martes a Viernes</span>
+                                            <span class="font-semibold text-chocolate">08:00 – 13:30</span>
+                                        </li>
+                                        <li class="flex justify-between gap-4 border-b border-chocolate/5 pb-1">
+                                            <span>Sábados y Domingos</span>
+                                            <span class="font-semibold text-chocolate">08:30 – 14:00</span>
+                                        </li>
+                                        <li class="flex justify-between gap-4">
+                                            <span>Lunes</span>
+                                            <span class="font-medium text-caramelo">Cerrado por descanso</span>
+                                        </li>
+                                    </ul>
+                                    <p class="text-xs text-chocolateSuave/80 mt-2">* Consulta horarios especiales en festivos en nuestro Instagram.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Botón grande para abrir Google Maps -->
+                        <a 
+                            href="https://www.google.com/maps/search/?api=1&query=El+Cafe+de+Loiss+Culleredo+A+Coruna" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            class="w-full inline-flex items-center justify-center gap-2 bg-chocolate hover:bg-caramelo text-crema font-semibold text-base px-6 py-4 rounded-2xl shadow-md hover:shadow-lg transition-all"
+                        >
+                            <i data-lucide="navigation" class="w-5 h-5"></i>
+                            Cómo llegar en Google Maps
+                        </a>
+                    </div>
+
+                    <!-- Columna Mapa Interactivo Embebido -->
+                    <div class="lg:col-span-7 bg-white p-2.5 rounded-3xl shadow-sm border border-chocolate/10 min-h-[340px] flex">
+                        <iframe 
+                            title="Mapa de ubicación de El Café de Loiss en Culleredo"
+                            src="https://www.google.com/maps?q=Culleredo,+A+Coru%C3%B1a,+Spain&output=embed"
+                            class="w-full h-full min-h-[320px] rounded-2xl border-0"
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 8. Pie de página (Footer) -->
+    <footer class="bg-chocolate text-crema/90 pt-12 pb-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-crema/15">
+                <div class="text-center md:text-left">
+                    <span class="font-serif font-bold text-2xl text-white">El Café de Loiss</span>
+                    <p class="text-sm text-crema/70 mt-1">Churrería y cafetería artesanal · Culleredo, A Coruña</p>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-4">
+                    <a href="tel:+34600000000" class="inline-flex items-center gap-2 bg-crema/10 hover:bg-caramelo text-white text-sm font-medium px-4 py-2.5 rounded-full transition-colors">
+                        <i data-lucide="phone" class="w-4 h-4"></i> 600 000 000
+                    </a>
+                    <a href="https://www.instagram.com/elcafedeloiss/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-crema/10 hover:bg-caramelo text-white text-sm font-medium px-4 py-2.5 rounded-full transition-colors">
+                        <i data-lucide="instagram" class="w-4 h-4"></i> @elcafedeloiss
+                    </a>
+                </div>
+            </div>
+            <div class="pt-6 text-center text-xs sm:text-sm text-crema/60">
+                <p>&copy; <span id="year"></span> El Café de Loiss. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts de interactividad -->
+    <script>
+        // Inicializar iconos Lucide
+        lucide.createIcons();
+
+        // Año actual automático en el footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Menú móvil desplegable
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Cambio de pestañas en la Carta
+        function cambiarCategoria(categoria) {
+            // Ocultar todos los paneles
+            document.querySelectorAll('.menu-panel').forEach(panel => {
+                panel.classList.add('hidden');
+            });
+            // Resetear estilos de todos los botones
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('tab-active');
+                btn.classList.add('tab-inactive');
+            });
+            // Mostrar el panel seleccionado y activar su botón
+            const activePanel = document.getElementById('menu-' + categoria);
+            const activeTab = document.getElementById('tab-' + categoria);
+            if (activePanel && activeTab) {
+                activePanel.classList.remove('hidden');
+                activeTab.classList.remove('tab-inactive');
+                activeTab.classList.add('tab-active');
+            }
+        }
+    </script>
+</body>
+</html>
