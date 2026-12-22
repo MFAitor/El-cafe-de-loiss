@@ -1,34 +1,409 @@
 <!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Página principal del establecimiento.">
-    <title>Inicio · Nombre del establecimiento</title>
-    <link rel="stylesheet" href="/assets/css/styles.css">
-  </head>
-  <body class="min-h-screen bg-stone-100 text-stone-900 antialiased">
-    <header class="border-b border-stone-200 bg-white">
-      <div class="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
-        <a href="/" class="min-w-0 text-base font-semibold leading-tight">Nombre del establecimiento</a>
-        <nav class="flex shrink-0 gap-4 text-sm" aria-label="Secciones">
-          <a href="/" class="font-medium" aria-current="page">Inicio</a>
-          <a href="/carta/" class="text-stone-600">Carta</a>
-        </nav>
-      </div>
-    </header>
 
-    <main class="mx-auto max-w-5xl px-4 py-10">
-      <h1 class="text-3xl font-semibold tracking-tight">Nombre del establecimiento</h1>
-      <p class="mt-3 max-w-2xl text-base leading-relaxed text-stone-600">
-        Espacio reservado para la presentación del establecimiento.
-      </p>
-      <a
-        href="/carta/"
-        class="mt-6 inline-flex rounded-full bg-brand px-5 py-2.5 text-sm font-medium text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-      >
-        Ver la carta
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="" data-i18n-content="meta.descripcionInicio">
+  <title data-i18n="meta.tituloInicio"></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+
+<body>
+  <header class="cabecera">
+    <div class="contenedor cabecera__barra">
+      <a class="marca" href="/#inicio">
+        <span class="marca__circulo">
+          <svg class="icono" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="/assets/images/iconos.svg#coffee"></use>
+          </svg>
+        </span>
+        <span class="marca__texto">
+          <span class="marca__nombre" data-i18n="nav.marca"></span>
+          <span class="marca__detalle" data-i18n="nav.detalle"></span>
+        </span>
       </a>
-    </main>
-  </body>
+
+      <nav class="navegacion" aria-label="" data-i18n-aria-label="nav.secciones">
+        <a href="/#inicio" aria-current="page" data-i18n="nav.inicio"></a>
+        <a href="/#encargos" data-i18n="nav.encargos"></a>
+        <a href="/#carta" data-i18n="nav.carta"></a>
+        <a href="/#nosotros" data-i18n="nav.nosotros"></a>
+        <a class="navegacion__salvia" href="/#pet-friendly">
+          <svg class="icono icono--xs" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="/assets/images/iconos.svg#paw-print"></use>
+          </svg>
+          <span data-i18n="nav.pet"></span>
+        </a>
+        <a href="/#ubicacion" data-i18n="nav.mapa"></a>
+      </nav>
+
+      <a class="boton boton--caramelo boton--pastilla cabecera__llamada" href="tel:" data-telefono>
+        <svg class="icono icono--xs" viewBox="0 0 24 24" aria-hidden="true">
+          <use href="/assets/images/iconos.svg#phone-call"></use>
+        </svg>
+        <span data-i18n="nav.llamar"></span>
+      </a>
+
+      <button id="abrir-menu" class="cabecera__burger" type="button" aria-label="" data-i18n-aria-label="nav.abrirMenu"
+        aria-expanded="false" aria-controls="menu-movil">
+        <svg class="icono icono--md" viewBox="0 0 24 24" aria-hidden="true">
+          <use href="/assets/images/iconos.svg#menu"></use>
+        </svg>
+      </button>
+    </div>
+
+    <div id="menu-movil" class="menu-movil">
+      <div class="menu-movil__lista">
+        <a class="enlace-movil" href="/#inicio" data-i18n="nav.inicio"></a>
+        <a class="enlace-movil" href="/#encargos" data-i18n="nav.movilEncargos"></a>
+        <a class="enlace-movil" href="/#carta" data-i18n="nav.movilCarta"></a>
+        <a class="enlace-movil" href="/#nosotros" data-i18n="nav.movilNosotros"></a>
+        <a class="enlace-movil enlace-movil--salvia" href="/#pet-friendly">
+          <svg class="icono icono--sm" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="/assets/images/iconos.svg#paw-print"></use>
+          </svg>
+          <span data-i18n="nav.movilPet"></span>
+        </a>
+        <a class="enlace-movil" href="/#ubicacion" data-i18n="nav.movilMapa"></a>
+        <div class="menu-movil__llamada">
+          <a class="boton boton--caramelo boton--movil" href="tel:" data-telefono>
+            <svg class="icono icono--sm" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="/assets/images/iconos.svg#phone-call"></use>
+            </svg>
+            <span data-i18n="nav.llamarEncargar"></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div class="mancha mancha--caramelo" aria-hidden="true"></div>
+      <div class="mancha mancha--salvia" aria-hidden="true"></div>
+
+      <div class="contenedor hero__contenido">
+        <div class="hero__rejilla">
+          <div class="hero__texto">
+            <div class="insignia">
+              <svg class="icono icono--xs" viewBox="0 0 24 24" aria-hidden="true">
+                <use href="/assets/images/iconos.svg#sparkles"></use>
+              </svg>
+              <span data-i18n="hero.insignia"></span>
+            </div>
+            <h1 class="hero__titulo"><span data-i18n="hero.tituloInicio"></span><span class="hero__acento"
+                data-i18n="hero.tituloAcento"></span><span data-i18n="hero.tituloFin"></span></h1>
+            <p class="hero__parrafo" data-i18n="hero.parrafo"></p>
+            <div class="hero__acciones">
+              <a class="boton boton--chocolate boton--bloque" href="/#carta">
+                <svg class="icono icono--sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <use href="/assets/images/iconos.svg#utensils"></use>
+                </svg>
+                <span data-i18n="hero.verCarta"></span>
+              </a>
+              <a class="boton boton--caramelo boton--bloque" href="/#encargos">
+                <svg class="icono icono--sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <use href="/assets/images/iconos.svg#shopping-bag"></use>
+                </svg>
+                <span data-i18n="hero.hacerEncargo"></span>
+              </a>
+            </div>
+            <div class="hero__notas">
+              <span class="hero__nota">
+                <svg class="icono icono--xs icono--caramelo" viewBox="0 0 24 24" aria-hidden="true">
+                  <use href="/assets/images/iconos.svg#check-circle-2"></use>
+                </svg>
+                <span data-i18n="hero.notaMasa"></span>
+              </span>
+              <span class="hero__nota">
+                <svg class="icono icono--xs icono--caramelo" viewBox="0 0 24 24" aria-hidden="true">
+                  <use href="/assets/images/iconos.svg#check-circle-2"></use>
+                </svg>
+                <span data-i18n="hero.notaEncargos"></span>
+              </span>
+              <span class="hero__nota">
+                <svg class="icono icono--xs icono--salvia" viewBox="0 0 24 24" aria-hidden="true">
+                  <use href="/assets/images/iconos.svg#paw-print"></use>
+                </svg>
+                <span data-i18n="hero.notaPet"></span>
+              </span>
+            </div>
+          </div>
+
+          <div class="hero__foto">
+            <div class="marco-foto">
+              <div class="marco-foto__tarjeta">
+                <div class="marco-foto__lienzo">
+                  <img src="/assets/images/hero-churros.jpg" alt="" data-i18n-alt="hero.imagenAlt">
+                  <div class="marco-foto__nota">
+                    <div class="marco-foto__reloj">
+                      <svg class="icono" viewBox="0 0 24 24" aria-hidden="true">
+                        <use href="/assets/images/iconos.svg#clock"></use>
+                      </svg>
+                    </div>
+                    <div>
+                      <strong data-i18n="hero.notaTitulo"></strong>
+                      <span data-i18n="hero.notaTexto"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="encargos" class="seccion seccion--crema">
+      <div class="contenedor">
+        <div class="seccion__intro">
+          <span class="ceja" data-i18n="encargos.ceja"></span>
+          <h2 class="seccion__titulo" data-i18n="encargos.titulo"></h2>
+          <p class="seccion__texto" data-i18n="encargos.texto"></p>
+        </div>
+
+        <div class="tarjetas">
+          <a class="tarjeta tarjeta--telefono" href="tel:" data-telefono>
+            <div class="tarjeta__icono tarjeta__icono--caramelo">
+              <svg class="icono icono--lg" viewBox="0 0 24 24" aria-hidden="true">
+                <use href="/assets/images/iconos.svg#phone"></use>
+              </svg>
+            </div>
+            <h3 class="tarjeta__titulo" data-i18n="encargos.telefonoTitulo"></h3>
+            <p class="tarjeta__texto" data-i18n="encargos.telefonoTexto"></p>
+            <span class="tarjeta__accion tarjeta__accion--telefono">
+              <span data-i18n="contacto.telefono"></span>
+              <svg class="icono icono--xs" viewBox="0 0 24 24" aria-hidden="true">
+                <use href="/assets/images/iconos.svg#arrow-up-right"></use>
+              </svg>
+            </span>
+          </a>
+
+          <a class="tarjeta tarjeta--whatsapp" href="https://wa.me/" data-whatsapp target="_blank"
+            rel="noopener noreferrer">
+            <div class="tarjeta__icono tarjeta__icono--whatsapp">
+              <svg class="icono icono--lg" viewBox="0 0 24 24" aria-hidden="true">
+                <use href="/assets/images/iconos.svg#message-circle"></use>
+              </svg>
+            </div>
+            <h3 class="tarjeta__titulo" data-i18n="encargos.whatsappTitulo"></h3>
+            <p class="tarjeta__texto" data-i18n="encargos.whatsappTexto"></p>
+            <span class="tarjeta__accion tarjeta__accion--whatsapp">
+              <span data-i18n="encargos.whatsappAccion"></span>
+              <svg class="icono icono--xs" viewBox="0 0 24 24" aria-hidden="true">
+                <use href="/assets/images/iconos.svg#send"></use>
+              </svg>
+            </span>
+          </a>
+
+          <a class="tarjeta tarjeta--instagram" href="https://www.instagram.com/elcafedeloiss/" target="_blank"
+            rel="noopener noreferrer">
+            <div class="tarjeta__icono tarjeta__icono--instagram">
+              <svg class="icono icono--lg" viewBox="0 0 24 24" aria-hidden="true">
+                <use href="/assets/images/iconos.svg#instagram"></use>
+              </svg>
+            </div>
+            <h3 class="tarjeta__titulo" data-i18n="encargos.instagramTitulo"></h3>
+            <p class="tarjeta__texto" data-i18n="encargos.instagramTexto"></p>
+            <span class="tarjeta__accion tarjeta__accion--instagram">
+              <span data-i18n="encargos.instagramAccion"></span>
+              <svg class="icono icono--xs" viewBox="0 0 24 24" aria-hidden="true">
+                <use href="/assets/images/iconos.svg#external-link"></use>
+              </svg>
+            </span>
+          </a>
+        </div>
+
+        <div class="aviso">
+          <div class="aviso__icono">
+            <svg class="icono icono--md" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="/assets/images/iconos.svg#calendar-heart"></use>
+            </svg>
+          </div>
+          <div>
+            <h3 class="aviso__titulo" data-i18n="encargos.avisoTitulo"></h3>
+            <p class="aviso__texto"><span data-i18n="encargos.avisoAntes"></span><strong
+                data-i18n="encargos.avisoDestacado"></strong><span data-i18n="encargos.avisoDespues"></span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="carta" class="seccion seccion--carta">
+      <div class="contenedor contenedor--estrecho">
+        <div class="seccion__intro">
+          <span class="ceja" data-i18n="carta.ceja"></span>
+          <h2 class="seccion__titulo" data-i18n="carta.titulo"></h2>
+          <p class="seccion__texto" data-i18n="carta.texto"></p>
+        </div>
+
+        <div id="categorias" class="carta-pestanas" role="tablist" aria-label="" data-i18n-aria-label="carta.pestanas">
+        </div>
+
+        <div id="menu">
+          <noscript>
+            <p class="carta-vacia">La carta necesita JavaScript para mostrarse.</p>
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+    <section id="nosotros" class="seccion seccion--historia">
+      <div class="contenedor contenedor--estrecho">
+        <div class="historia">
+          <div class="historia__foto">
+            <figure class="polaroid">
+              <div class="polaroid__foto">
+                <img src="/assets/images/loiss-local.jpg" alt="" data-i18n-alt="historia.imagenAlt">
+              </div>
+              <figcaption class="polaroid__cita" data-i18n="historia.cita"></figcaption>
+            </figure>
+          </div>
+
+          <div class="historia__texto">
+            <span class="ceja" data-i18n="historia.ceja"></span>
+            <h2 class="seccion__titulo" data-i18n="historia.titulo"></h2>
+            <div class="historia__parrafos">
+              <p><strong data-i18n="historia.p1Nombre"></strong><span data-i18n="historia.p1Resto"></span></p>
+              <p data-i18n="historia.p2"></p>
+              <p data-i18n="historia.p3"></p>
+            </div>
+            <div class="firma">
+              <span class="firma__linea" aria-hidden="true"></span>
+              <span data-i18n="historia.firma"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pet-friendly" class="seccion seccion--pet">
+      <div class="contenedor contenedor--corto">
+        <div class="pet">
+          <div class="pet__icono">
+            <svg class="icono icono--xl" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="/assets/images/iconos.svg#paw-print"></use>
+            </svg>
+          </div>
+          <div>
+            <span class="pet__etiqueta" data-i18n="pet.etiqueta"></span>
+            <h2 class="pet__titulo" data-i18n="pet.titulo"></h2>
+            <p class="pet__texto"><span data-i18n="pet.antes"></span><strong data-i18n="pet.nombre"></strong><span
+                data-i18n="pet.medio"></span><strong data-i18n="pet.agua"></strong><span data-i18n="pet.despues"></span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="contenedor mascotas-bloque" id="mascotas-bloque">
+        <h3 class="mascotas__titulo" id="mascotas-titulo" data-i18n="pet.galeria"></h3>
+        <ul class="mascotas" id="mascotas" aria-labelledby="mascotas-titulo"></ul>
+      </div>
+    </section>
+
+    <section id="ubicacion" class="seccion seccion--lugar">
+      <div class="contenedor">
+        <div class="seccion__intro seccion__intro--lugar">
+          <span class="ceja" data-i18n="ubicacion.ceja"></span>
+          <h2 class="seccion__titulo" data-i18n="ubicacion.titulo"></h2>
+          <p class="seccion__texto" data-i18n="ubicacion.texto"></p>
+        </div>
+
+        <div class="lugar">
+          <div class="lugar__info">
+            <div class="lugar__datos">
+              <div class="dato">
+                <div class="dato__icono">
+                  <svg class="icono icono--sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <use href="/assets/images/iconos.svg#map-pin"></use>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="dato__titulo" data-i18n="ubicacion.direccionTitulo"></h3>
+                  <p class="dato__texto"><span data-i18n="ubicacion.lugar"></span><br><span
+                      data-i18n="ubicacion.direccion"></span></p>
+                </div>
+              </div>
+
+              <div class="dato">
+                <div class="dato__icono">
+                  <svg class="icono icono--sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <use href="/assets/images/iconos.svg#clock"></use>
+                  </svg>
+                </div>
+                <div class="dato__cuerpo">
+                  <h3 class="dato__titulo" data-i18n="ubicacion.horarioTitulo"></h3>
+                  <ul class="horario">
+                    <li><span data-i18n="ubicacion.martes"></span><strong data-i18n="ubicacion.martesHora"></strong>
+                    </li>
+                    <li><span data-i18n="ubicacion.finde"></span><strong data-i18n="ubicacion.findeHora"></strong></li>
+                    <li><span data-i18n="ubicacion.lunes"></span><span class="horario__cerrado"
+                        data-i18n="ubicacion.lunesEstado"></span></li>
+                  </ul>
+                  <p class="dato__nota" data-i18n="ubicacion.nota"></p>
+                </div>
+              </div>
+            </div>
+
+            <a class="boton boton--mapa"
+              href="https://www.google.com/maps/search/?api=1&query=El+Cafe+de+Loiss+O+Temple+A+Coruna" target="_blank"
+              rel="noopener noreferrer">
+              <svg class="icono icono--sm" viewBox="0 0 24 24" aria-hidden="true">
+                <use href="/assets/images/iconos.svg#navigation"></use>
+              </svg>
+              <span data-i18n="ubicacion.mapaBoton"></span>
+            </a>
+          </div>
+
+          <div class="lugar__mapa">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2902.7611982771473!2d-8.355985499999997!3d43.3192582!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd2e658a28f2bd41%3A0x72dc90d9ea69c532!2sEl%20Caf%C3%A9%20de%20Loiss!5e0!3m2!1ses!2ses!4v1797975337075!5m2!1ses!2ses"
+              width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <div class="pie__fila">
+        <div>
+          <span class="pie__nombre" data-i18n="nav.marca"></span>
+          <p class="pie__detalle" data-i18n="pie.detalle"></p>
+        </div>
+        <div class="pie__enlaces">
+          <a class="boton boton--cristal" href="tel:" data-telefono>
+            <svg class="icono icono--xs" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="/assets/images/iconos.svg#phone"></use>
+            </svg>
+            <span data-i18n="contacto.telefono"></span>
+          </a>
+          <a class="boton boton--cristal" href="https://www.instagram.com/elcafedeloiss/" target="_blank"
+            rel="noopener noreferrer">
+            <svg class="icono icono--xs" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="/assets/images/iconos.svg#instagram"></use>
+            </svg>
+            <span data-i18n="encargos.instagramAccion"></span>
+          </a>
+        </div>
+      </div>
+      <div class="pie__legal">
+        <p data-i18n="pie.legal"></p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/assets/js/sitio.js"></script>
+  <script type="module" src="/assets/js/menu.js"></script>
+  <script type="module" src="/assets/js/mascotas.js"></script>
+</body>
+
 </html>

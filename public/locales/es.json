@@ -1,0 +1,235 @@
+{
+  "meta": {
+    "tituloInicio": "El Café de Loiss | Churrería y Cafetería Artesanal en O Temple",
+    "descripcionInicio": "Churros crujientes hechos al momento, chocolate a la taza espeso y buen café en un ambiente familiar en O Temple.",
+    "tituloCarta": "Carta · El Café de Loiss",
+    "descripcionCarta": "Carta de El Café de Loiss: tostas, cafés, bollería e infusiones.",
+    "titulo404": "Página no encontrada · El Café de Loiss"
+  },
+  "formato": {
+    "locale": "es-ES",
+    "moneda": "EUR"
+  },
+  "nav": {
+    "secciones": "Secciones",
+    "marca": "El Café de Loiss",
+    "detalle": "Churrería · O Temple",
+    "inicio": "Inicio",
+    "encargos": "Encargos",
+    "carta": "Carta",
+    "nosotros": "Nosotros",
+    "pet": "Pet Friendly",
+    "mapa": "Mapa",
+    "llamar": "Encargos / Llamar",
+    "abrirMenu": "Abrir menú",
+    "cerrarMenu": "Cerrar menú",
+    "movilEncargos": "Contacto y Encargos",
+    "movilCarta": "Nuestra Carta",
+    "movilNosotros": "Sobre Santi",
+    "movilPet": "Espacio Pet Friendly",
+    "movilMapa": "Dónde estamos y Horario",
+    "llamarEncargar": "Llamar para encargar"
+  },
+  "hero": {
+    "insignia": "Artesanal · En O Temple / A Coruña",
+    "tituloInicio": "El sabor casero de toda la vida, ",
+    "tituloAcento": "recién hecho",
+    "tituloFin": " cada mañana.",
+    "parrafo": "Churros crujientes hechos al momento, chocolate a la taza espeso y buen café en un ambiente familiar donde todos (incluidos tus peludos) sois bienvenidos.",
+    "verCarta": "Ver la carta",
+    "hacerEncargo": "Hacer un encargo",
+    "notaMasa": "Masa 100% artesanal",
+    "notaEncargos": "Encargos para llevar",
+    "notaPet": "Pet Friendly",
+    "imagenAlt": "Churros recién hechos con chocolate caliente en El Café de Loiss",
+    "notaTitulo": "Recién hechos cada día",
+    "notaTexto": "Desayunos en el local o para llevar a casa."
+  },
+  "encargos": {
+    "ceja": "Fácil y directo",
+    "titulo": "Contacto rápido y Encargos",
+    "texto": "¿Tienes una celebración, desayuno de oficina o simplemente no quieres esperar el fin de semana? Escríbenos o llámanos y te lo preparamos.",
+    "telefonoTitulo": "Llámanos",
+    "telefonoTexto": "Atención directa para dudas y encargos rápidos.",
+    "whatsappTitulo": "WhatsApp Encargos",
+    "whatsappTexto": "La forma más cómoda de reservar tu pedido con antelación.",
+    "whatsappAccion": "Enviar mensaje",
+    "instagramTitulo": "Instagram",
+    "instagramTexto": "Mira los dulces del día, novedades y nuestro día a día.",
+    "instagramAccion": "@elcafedeloiss",
+    "avisoTitulo": "¿Cómo funcionan los encargos?",
+    "avisoAntes": "Preparamos pedidos para ",
+    "avisoDestacado": "desayunos en casa, cumpleaños, empresas y fines de semana",
+    "avisoDespues": ". Solo dinos qué necesitas y a qué hora pasas a recogerlo (recomendamos avisar con un día de antelación para que esté recién hecho a tu hora exacta)."
+  },
+  "contacto": {
+    "telefono": "604 00 34 46",
+    "marcar": "+34604003446",
+    "whatsappMensaje": "Hola Santi! Me gustaría hacer un encargo de churros."
+  },
+  "carta": {
+    "ceja": "Hecho con cariño",
+    "titulo": "Nuestra Carta",
+    "texto": "Precios orientativos para que sepas qué pedir. Pregúntanos en el mostrador por nuestros dulces de temporada.",
+    "pestanas": "Categorías",
+    "vacia": "No hay productos disponibles. Añádelos en data/productos.js y recarga la página.",
+    "sinJs": "La carta necesita JavaScript para mostrarse."
+  },
+  "categorias": {
+    "tostas": "Tostas",
+    "cafeteria": "Cafetería",
+    "bolleria": "Bollería"
+  },
+  "etiquetas": {
+    "favorito": "Favorito"
+  },
+  "precios": {
+    "desde": "Desde 1,70 €",
+    "consultar": "Consultar"
+  },
+  "enlacesProducto": {
+    "packDesayuno": "Encargar este pack",
+    "cajaOficina": "Pedir presupuesto rápido"
+  },
+  "productos": {
+    "tosta-aguacate": {
+      "nombre": "Tosta con aguacate",
+      "descripcion": "Tosta de pan de hogaza con aguacate, tomate, sal y pimienta."
+    },
+    "tosta-mantequilla": {
+      "nombre": "Tosta con mantequilla y mermelada"
+    },
+    "tosta-tradicional": {
+      "nombre": "Tosta tradicional",
+      "descripcion": "Tomate, aceite, jamón serrano y queso."
+    },
+    "tosta-fitness": {
+      "nombre": "Tosta fitness",
+      "descripcion": "Tosta de pan de hogaza con tomate, aceite, jamón serrano, queso fresco y aguacate."
+    },
+    "tosta-gourmet": {
+      "nombre": "Tosta gourmet",
+      "descripcion": "Tosta de pan de hogaza con tomate, aceite, jamón ibérico, queso curado y aguacate."
+    },
+    "tosta-tentacion": {
+      "nombre": "Tosta tentación",
+      "descripcion": "Tosta de pan de hogaza con tomate, aceite, jamón serrano, queso brie y nueces."
+    },
+    "tosta-pecado-dulce": {
+      "nombre": "Tosta pecado dulce",
+      "descripcion": "Tosta de pan de hogaza con crema de cacao, plátano y nueces."
+    },
+    "cafe-solo": {
+      "nombre": "Café solo o espresso"
+    },
+    "cafe-cortado": {
+      "nombre": "Café cortado"
+    },
+    "cafe-con-leche": {
+      "nombre": "Café con leche"
+    },
+    "cafe-con-hielo": {
+      "nombre": "Café con hielo"
+    },
+    "cafe-americano": {
+      "nombre": "Café americano"
+    },
+    "cafe-bombon": {
+      "nombre": "Café bombón"
+    },
+    "capuchino": {
+      "nombre": "Capuchino"
+    },
+    "cafe-descafeinado": {
+      "nombre": "Café descafeinado"
+    },
+    "bombon-especial": {
+      "nombre": "Bombón especial"
+    },
+    "infusion-premium": {
+      "nombre": "Infusión premium"
+    },
+    "croissant": {
+      "nombre": "Croissant"
+    },
+    "napolitana": {
+      "nombre": "Napolitana"
+    },
+    "palmera": {
+      "nombre": "Palmera"
+    },
+    "donut": {
+      "nombre": "Donut"
+    },
+    "cookie": {
+      "nombre": "Cookie"
+    }
+  },
+  "historia": {
+    "imagenAlt": "Santi atendiendo con una sonrisa en su cafetería y churrería",
+    "cita": "\"Aquí siempre hay un café calentito esperando.\"",
+    "ceja": "Nuestra historia",
+    "titulo": "Detrás de la barra está Santi",
+    "p1Nombre": "El Café de Loiss",
+    "p1Resto": " nació con una idea muy sencilla: recuperar el trato cercano de la cafetería de barrio de toda la vida, donde te llaman por tu nombre y saben cómo te gusta el café.",
+    "p2": "Cada mañana empieza pronto preparando la masa tradicional con cariño y paciencia, para que tanto los churros como el chocolate a la taza tengan ese sabor casero que recuerda a los domingos en familia.",
+    "p3": "Queremos que te sientas como en casa, tanto si vienes a desayunar con calma como si pasas un segundo a recoger tu bolsa de churros calentitos.",
+    "firma": "Santi y familia · O Temple"
+  },
+  "pet": {
+    "etiqueta": "100% Pet Friendly",
+    "titulo": "¡Tus mascotas son bienvenidas!",
+    "antes": "Sabemos que son uno más de la familia. Cuando salgas a pasear, no te quedes fuera: en ",
+    "nombre": "El Café de Loiss",
+    "medio": " siempre tenemos un cuenco con ",
+    "agua": "agua fresca",
+    "despues": " y muchos mimos preparados para nuestros clientes de cuatro patas.",
+    "galeria": "Algunos de nuestros visitantes"
+  },
+  "mascotas": {
+    "chispa": {
+      "nombre": "Chispa",
+      "descripcion": "Mimosa y cariñosa, siempre cerca de la mesa."
+    },
+    "coco": {
+      "nombre": "Coco",
+      "descripcion": "Cachorrito juguetón, curioso y un poco travieso."
+    },
+    "hansk": {
+      "nombre": "Hansk",
+      "descripcion": "El visitante más atento del local."
+    },
+    "mandy": {
+      "nombre": "Mandy",
+      "descripcion": "Cariñosa, tranquila y encantadora."
+    }
+  },
+  "ubicacion": {
+    "ceja": "Ven a vernos",
+    "titulo": "Dónde estamos y Horario",
+    "texto": "Te esperamos en O Temple con el aroma de los churros recién hechos.",
+    "direccionTitulo": "Dirección",
+    "lugar": "El Café de Loiss",
+    "direccion": "Rúa Rosalía de Castro, 1, 15679 O Graxal, A Coruña",
+    "horarioTitulo": "Horario habitual",
+    "martes": "Martes a Viernes",
+    "martesHora": "08:00 – 13:30",
+    "finde": "Sábados y Domingos",
+    "findeHora": "08:30 – 14:00",
+    "lunes": "Lunes",
+    "lunesEstado": "Cerrado por descanso",
+    "nota": "* Consulta horarios especiales en festivos en nuestro Instagram.",
+    "mapaBoton": "Cómo llegar en Google Maps",
+    "mapaTitulo": "Mapa de ubicación de El Café de Loiss en O Temple"
+  },
+  "pie": {
+    "detalle": "Churrería y cafetería artesanal · O Temple, A Coruña",
+    "legal": "© {year} El Café de Loiss. Todos los derechos reservados."
+  },
+  "error": {
+    "titulo": "Página no encontrada",
+    "texto": "Esa dirección no existe.",
+    "inicio": "Volver al inicio",
+    "carta": "Ir a la carta"
+  }
+}

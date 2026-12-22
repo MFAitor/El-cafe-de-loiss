@@ -1,44 +1,68 @@
 /**
- * Pinta la carta a partir de una lista de productos.
- *
- * El origen actual es data/productos.js. Cuando exista un backend, la lista
- * puede llegar de una API: renderizarCarta() seguiría igual.
+ * Pinta la carta a partir de public/data/productos.js.
+ * Los textos visibles salen de locales/es.json.
+ * Las clases visuales viven en src/input.css.
  */
 
 import { productos } from "../../data/productos.js";
+import { cargarTextos, t, valor } from "./i18n.js";
 
 const menu = document.querySelector("#menu");
-const barraCategorias = document.querySelector("#barra-categorias");
-const navegacion = document.querySelector("#categorias");
+const pestanas = document.querySelector("#categorias");
 
-const formatoEuro = new Intl.NumberFormat("es-ES", {
-  style: "currency",
-  currency: "EUR",
-});
+const iconos = {
+  tostas: "utensils",
+  cafeteria: "coffee",
+  bolleria: "croissant",
+};
 
-const claseBoton =
-  "shrink-0 rounded-full px-3 py-1.5 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
+function texto(ruta) {
+  const encontrado = valor(ruta);
+  return typeof encontrado === "string" && encontrado.trim() !== "" ? encontrado : null;
+}
 
-function formatearPrecio(precio) {
-  return formatoEuro.format(precio);
+function formatearPrecio(producto) {
+  if (typeof producto.precioTexto === "string" && producto.precioTexto.trim() !== "") {
+    return t(`precios.${producto.precioTexto}`);
+  }
+
+  const formato = new Intl.NumberFormat(valor("formato.locale"), {
+    style: "currency",
+    currency: valor("formato.moneda"),
+  });
+  return formato.format(producto.precio);
 }
 
 function esProductoValido(producto) {
   if (!producto || typeof producto !== "object") return false;
 
   const imagenValida = producto.imagen == null || typeof producto.imagen === "string";
+  const precioNumero = typeof producto.precio === "number" && Number.isFinite(producto.precio);
+  const precioTexto =
+    typeof producto.precioTexto === "string" && texto(`precios.${producto.precioTexto}`) !== null;
+  const etiquetaValida = producto.etiqueta == null || texto(`etiquetas.${producto.etiqueta}`) !== null;
+  const anchoValido = producto.ancho == null || producto.ancho === "completo";
+  const varianteValida = producto.variante == null || producto.variante === "pack";
+  const enlaceValido =
+    producto.enlace == null ||
+    (typeof producto.enlace === "object" &&
+      typeof producto.enlace.href === "string" &&
+      texto(`enlacesProducto.${producto.enlace.texto}`) !== null);
 
   return (
     typeof producto.id === "string" &&
     producto.id.trim() !== "" &&
-    typeof producto.nombre === "string" &&
-    typeof producto.descripcion === "string" &&
-    typeof producto.precio === "number" &&
-    Number.isFinite(producto.precio) &&
+    texto(`productos.${producto.id}.nombre`) !== null &&
+    (precioNumero || precioTexto) &&
+    (producto.precio == null || precioNumero) &&
     typeof producto.categoria === "string" &&
-    producto.categoria.trim() !== "" &&
+    texto(`categorias.${producto.categoria}`) !== null &&
     imagenValida &&
-    typeof producto.disponible === "boolean"
+    typeof producto.disponible === "boolean" &&
+    etiquetaValida &&
+    anchoValido &&
+    varianteValida &&
+    enlaceValido
   );
 }
 
@@ -78,142 +102,174 @@ function agruparPorCategoria(lista) {
   return grupos;
 }
 
-function identificador(texto) {
-  return texto
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-}
-
 function tieneImagen(producto) {
   return typeof producto.imagen === "string" && producto.imagen.trim() !== "";
 }
 
-function aplicarTarjetaSinImagen(articulo, cuerpo) {
-  articulo.className = "rounded-2xl border-l-4 border-brand bg-white p-4 shadow-sm";
-  cuerpo.className = "";
+function crearIcono(nombre) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("class", "icono icono--xs");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  const uso = document.createElementNS("http://www.w3.org/2000/svg", "use");
+  uso.setAttribute("href", `/assets/images/iconos.svg#${nombre}`);
+  svg.append(uso);
+  return svg;
+}
+
+function crearPestana(grupo, activa) {
+  const boton = document.createElement("button");
+  const id = grupo.categoria;
+  const icono = iconos[id];
+
+  boton.type = "button";
+  boton.id = `tab-${id}`;
+  boton.className = activa ? "pestana pestana--activa" : "pestana";
+  boton.dataset.categoria = id;
+  boton.setAttribute("role", "tab");
+  boton.setAttribute("aria-selected", String(activa));
+  boton.setAttribute("aria-controls", `menu-${id}`);
+
+  if (icono) boton.append(crearIcono(icono));
+  boton.append(document.createTextNode(t(`categorias.${id}`)));
+  return boton;
 }
 
 function crearTarjeta(producto) {
   const articulo = document.createElement("article");
   const cuerpo = document.createElement("div");
-  const fila = document.createElement("div");
   const nombre = document.createElement("h3");
-  const precio = document.createElement("p");
   const descripcion = document.createElement("p");
+  const precio = document.createElement("p");
+  const nombreTexto = t(`productos.${producto.id}.nombre`);
 
-  fila.className = "flex items-start justify-between gap-3";
-  nombre.className = "text-base font-semibold leading-snug";
-  nombre.textContent = producto.nombre;
-  precio.className = "shrink-0 text-base font-semibold text-brand";
-  precio.textContent = formatearPrecio(producto.precio);
-  descripcion.className = "mt-1 text-sm leading-relaxed text-stone-600";
-  descripcion.textContent = producto.descripcion;
+  const descripcionTexto = texto(`productos.${producto.id}.descripcion`);
 
-  fila.append(nombre, precio);
-  cuerpo.append(fila, descripcion);
+  nombre.className = producto.variante === "pack" ? "plato__nombre plato__nombre--grande" : "plato__nombre";
+  nombre.textContent = nombreTexto;
+  descripcion.className = "plato__desc";
+  if (descripcionTexto) descripcion.textContent = descripcionTexto;
+  precio.className = producto.variante === "pack" ? "plato__precio plato__precio--grande" : "plato__precio";
+  precio.textContent = formatearPrecio(producto);
 
-  if (tieneImagen(producto)) {
-    const imagen = document.createElement("img");
-    imagen.src = producto.imagen;
-    imagen.alt = producto.nombre;
-    imagen.loading = "lazy";
-    imagen.decoding = "async";
-    imagen.className = "aspect-[4/3] w-full object-cover";
-    imagen.addEventListener("error", () => {
-      imagen.remove();
-      aplicarTarjetaSinImagen(articulo, cuerpo);
-    });
+  if (producto.variante === "pack") {
+    const cabecera = document.createElement("div");
+    cabecera.className = "plato__cabecera";
+    cabecera.append(nombre, precio);
+    cuerpo.append(cabecera);
+    if (descripcionTexto) cuerpo.append(descripcion);
+    articulo.className = "plato plato--pack";
+    articulo.append(cuerpo);
 
-    articulo.className = "overflow-hidden rounded-2xl bg-white shadow-sm";
-    cuerpo.className = "p-4";
-    articulo.append(imagen, cuerpo);
+    if (producto.enlace) {
+      const enlace = document.createElement("a");
+      enlace.className = "plato__enlace";
+      enlace.href = producto.enlace.href;
+      enlace.textContent = t(`enlacesProducto.${producto.enlace.texto}`);
+      enlace.append(crearIcono("arrow-right"));
+      articulo.append(enlace);
+    }
+
     return articulo;
   }
 
-  aplicarTarjetaSinImagen(articulo, cuerpo);
-  articulo.append(cuerpo);
+  const fila = document.createElement("div");
+  const titulo = document.createElement("div");
+  fila.className = "plato__fila";
+  cuerpo.className = "plato__cuerpo";
+  titulo.append(nombre);
+
+  if (typeof producto.etiqueta === "string" && producto.etiqueta.trim() !== "") {
+    const etiqueta = document.createElement("span");
+    etiqueta.className = "etiqueta";
+    etiqueta.textContent = t(`etiquetas.${producto.etiqueta}`);
+    titulo.className = "plato__titulo";
+    titulo.append(etiqueta);
+  }
+
+  cuerpo.append(titulo);
+  if (descripcionTexto) cuerpo.append(descripcion);
+  fila.append(cuerpo, precio);
+  articulo.className = producto.ancho === "completo" ? "plato plato--ancho" : "plato";
+  articulo.append(fila);
+
+  if (!tieneImagen(producto)) return articulo;
+
+  const imagen = document.createElement("img");
+  imagen.src = producto.imagen;
+  imagen.alt = nombreTexto;
+  imagen.loading = "lazy";
+  imagen.decoding = "async";
+  imagen.className = "plato__foto";
+  imagen.addEventListener("error", () => imagen.remove());
+  articulo.prepend(imagen);
   return articulo;
 }
 
-function crearSeccion(grupo) {
-  const seccion = document.createElement("section");
-  const titulo = document.createElement("h2");
-  const rejilla = document.createElement("div");
+function crearPanel(grupo, oculto) {
+  const panel = document.createElement("div");
+  const id = grupo.categoria;
 
-  seccion.id = `categoria-${identificador(grupo.categoria)}`;
-  titulo.className = "mb-3 text-lg font-semibold";
-  titulo.textContent = grupo.categoria;
-  rejilla.className = "grid gap-3 sm:grid-cols-2 lg:grid-cols-3";
+  panel.id = `menu-${id}`;
+  panel.className = "carta-rejilla";
+  panel.dataset.categoria = id;
+  panel.setAttribute("role", "tabpanel");
+  panel.setAttribute("aria-labelledby", `tab-${id}`);
+  panel.hidden = oculto;
 
   for (const producto of grupo.productos) {
-    rejilla.append(crearTarjeta(producto));
+    panel.append(crearTarjeta(producto));
   }
 
-  seccion.append(titulo, rejilla);
-  return seccion;
+  return panel;
 }
 
-function mensajeVacio(cartaVacia) {
+function mensajeVacio() {
   const parrafo = document.createElement("p");
-  parrafo.className = "rounded-2xl bg-white p-6 text-center text-sm leading-relaxed text-stone-600 shadow-sm";
-  parrafo.textContent = cartaVacia
-    ? "No hay productos disponibles. Añádelos en data/productos.js y recarga la página."
-    : "No hay productos en esta categoría.";
+  parrafo.className = "carta-vacia";
+  parrafo.textContent = t("carta.vacia");
   return parrafo;
 }
 
-function renderizarCategorias(grupos, categoriaActiva) {
-  barraCategorias.classList.toggle("hidden", grupos.length === 0);
-  navegacion.replaceChildren();
+function activarCategoria(id) {
+  pestanas.querySelectorAll(".pestana").forEach((pestana) => {
+    const activa = pestana.dataset.categoria === id;
+    pestana.classList.toggle("pestana--activa", activa);
+    pestana.setAttribute("aria-selected", String(activa));
+  });
 
-  if (grupos.length === 0) return;
-
-  const categorias = ["todas", ...grupos.map((grupo) => grupo.categoria)];
-
-  for (const categoria of categorias) {
-    const boton = document.createElement("button");
-    const activo = categoria === categoriaActiva;
-
-    boton.type = "button";
-    boton.dataset.categoria = categoria;
-    boton.className = activo ? `${claseBoton} bg-brand text-white` : `${claseBoton} bg-white text-stone-700`;
-    boton.setAttribute("aria-pressed", String(activo));
-    boton.textContent = categoria === "todas" ? "Todas" : categoria;
-    navegacion.append(boton);
-  }
+  menu.querySelectorAll(".carta-rejilla").forEach((panel) => {
+    panel.hidden = panel.dataset.categoria !== id;
+  });
 }
 
-function renderizarCarta(lista, categoriaActiva = "todas") {
+function renderizarCarta(lista) {
   const visibles = lista.filter((producto) => producto.disponible);
   const grupos = agruparPorCategoria(visibles);
-  const gruposEnPantalla =
-    categoriaActiva === "todas"
-      ? grupos
-      : grupos.filter((grupo) => grupo.categoria === categoriaActiva);
 
-  renderizarCategorias(grupos, categoriaActiva);
+  pestanas.replaceChildren();
   menu.replaceChildren();
+  pestanas.classList.toggle("oculto", grupos.length === 0);
 
-  if (gruposEnPantalla.length === 0) {
-    menu.append(mensajeVacio(visibles.length === 0));
+  if (grupos.length === 0) {
+    menu.append(mensajeVacio());
     return;
   }
 
-  for (const grupo of gruposEnPantalla) {
-    menu.append(crearSeccion(grupo));
-  }
+  grupos.forEach((grupo, indice) => {
+    pestanas.append(crearPestana(grupo, indice === 0));
+    menu.append(crearPanel(grupo, indice !== 0));
+  });
 }
 
-if (menu && barraCategorias && navegacion) {
+if (menu && pestanas) {
+  await cargarTextos();
   const carta = productosValidos(productos);
 
-  navegacion.addEventListener("click", (evento) => {
+  pestanas.addEventListener("click", (evento) => {
     const boton = evento.target.closest("button[data-categoria]");
     if (!boton) return;
-    renderizarCarta(carta, boton.dataset.categoria);
+    activarCategoria(boton.dataset.categoria);
   });
 
   renderizarCarta(carta);
