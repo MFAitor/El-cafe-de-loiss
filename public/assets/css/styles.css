@@ -1,4 +1,5 @@
 /*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
+@layer properties;
 @layer theme, base, components, utilities;
 @layer theme {
   :root, :host {
@@ -160,6 +161,9 @@
 @layer utilities {
   .hidden {
     display: none;
+  }
+  .transform {
+    transform: var(--tw-rotate-x, ) var(--tw-rotate-y, ) var(--tw-rotate-z, ) var(--tw-skew-x, ) var(--tw-skew-y, );
   }
 }
 :root {
@@ -374,11 +378,18 @@ a:focus-visible, button:focus-visible {
   flex-shrink: 0;
   width: 2.75rem;
   height: 2.75rem;
+  overflow: hidden;
   border-radius: 999px;
   background: var(--chocolate);
   color: var(--crema);
   box-shadow: var(--sombra-sm);
   transition: background-color var(--transicion);
+}
+.marca__imagen {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
 }
 .marca:hover .marca__circulo {
   background: var(--caramelo);
@@ -1180,7 +1191,8 @@ a:focus-visible, button:focus-visible {
 .horario li {
   display: flex;
   justify-content: space-between;
-  gap: 1rem;
+  align-items: baseline;
+  gap: 0.75rem 1rem;
   padding-bottom: 0.25rem;
   border-bottom: 1px solid var(--linea-suave);
 }
@@ -1191,6 +1203,15 @@ a:focus-visible, button:focus-visible {
 .horario strong {
   color: var(--chocolate);
   font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+@media (max-width: 639px) {
+  .horario li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.125rem;
+  }
 }
 .horario__cerrado {
   color: var(--caramelo);
@@ -1428,15 +1449,46 @@ a:focus-visible, button:focus-visible {
     grid-template-columns: repeat(12, 1fr);
   }
   .lugar__info {
-    grid-column: span 5;
+    grid-column: span 7;
   }
   .lugar__mapa {
-    grid-column: span 7;
+    grid-column: span 5;
   }
   .mascotas {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .mascotas__titulo {
     font-size: 1.875rem;
+  }
+}
+@property --tw-rotate-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-z {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-y {
+  syntax: "*";
+  inherits: false;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-rotate-x: initial;
+      --tw-rotate-y: initial;
+      --tw-rotate-z: initial;
+      --tw-skew-x: initial;
+      --tw-skew-y: initial;
+    }
   }
 }

@@ -135,20 +135,27 @@ function crearPestana(grupo, activa) {
   return boton;
 }
 
+function agregarLineas(contenedor, producto) {
+  for (const clave of ["descripcion", "extra"]) {
+    const contenido = texto(`productos.${producto.id}.${clave}`);
+    if (!contenido) continue;
+
+    const parrafo = document.createElement("p");
+    parrafo.className = "plato__desc";
+    parrafo.textContent = contenido;
+    contenedor.append(parrafo);
+  }
+}
+
 function crearTarjeta(producto) {
   const articulo = document.createElement("article");
   const cuerpo = document.createElement("div");
   const nombre = document.createElement("h3");
-  const descripcion = document.createElement("p");
   const precio = document.createElement("p");
   const nombreTexto = t(`productos.${producto.id}.nombre`);
 
-  const descripcionTexto = texto(`productos.${producto.id}.descripcion`);
-
   nombre.className = producto.variante === "pack" ? "plato__nombre plato__nombre--grande" : "plato__nombre";
   nombre.textContent = nombreTexto;
-  descripcion.className = "plato__desc";
-  if (descripcionTexto) descripcion.textContent = descripcionTexto;
   precio.className = producto.variante === "pack" ? "plato__precio plato__precio--grande" : "plato__precio";
   precio.textContent = formatearPrecio(producto);
 
@@ -157,7 +164,7 @@ function crearTarjeta(producto) {
     cabecera.className = "plato__cabecera";
     cabecera.append(nombre, precio);
     cuerpo.append(cabecera);
-    if (descripcionTexto) cuerpo.append(descripcion);
+    agregarLineas(cuerpo, producto);
     articulo.className = "plato plato--pack";
     articulo.append(cuerpo);
 
@@ -188,7 +195,7 @@ function crearTarjeta(producto) {
   }
 
   cuerpo.append(titulo);
-  if (descripcionTexto) cuerpo.append(descripcion);
+  agregarLineas(cuerpo, producto);
   fila.append(cuerpo, precio);
   articulo.className = producto.ancho === "completo" ? "plato plato--ancho" : "plato";
   articulo.append(fila);

@@ -254,11 +254,19 @@ button:focus-visible {
   flex-shrink: 0;
   width: 2.75rem;
   height: 2.75rem;
+  overflow: hidden;
   border-radius: 999px;
   background: var(--chocolate);
   color: var(--crema);
   box-shadow: var(--sombra-sm);
   transition: background-color var(--transicion);
+}
+
+.marca__imagen {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
 }
 
 .marca:hover .marca__circulo {
@@ -1201,7 +1209,8 @@ button:focus-visible {
 .horario li {
   display: flex;
   justify-content: space-between;
-  gap: 1rem;
+  align-items: baseline;
+  gap: 0.75rem 1rem;
   padding-bottom: 0.25rem;
   border-bottom: 1px solid var(--linea-suave);
 }
@@ -1214,6 +1223,16 @@ button:focus-visible {
 .horario strong {
   color: var(--chocolate);
   font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 639px) {
+  .horario li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.125rem;
+  }
 }
 
 .horario__cerrado {
@@ -1519,11 +1538,11 @@ button:focus-visible {
   }
 
   .lugar__info {
-    grid-column: span 5;
+    grid-column: span 7;
   }
 
   .lugar__mapa {
-    grid-column: span 7;
+    grid-column: span 5;
   }
 
   .mascotas {

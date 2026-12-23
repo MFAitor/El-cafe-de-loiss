@@ -3,7 +3,7 @@
     "tituloInicio": "El Café de Loiss | Churrería y Cafetería Artesanal en O Temple",
     "descripcionInicio": "Churros crujientes hechos al momento, chocolate a la taza espeso y buen café en un ambiente familiar en O Temple.",
     "tituloCarta": "Carta · El Café de Loiss",
-    "descripcionCarta": "Carta de El Café de Loiss: tostas, cafés, bollería e infusiones.",
+    "descripcionCarta": "Carta de El Café de Loiss: tostas, cafés, bollería y churros.",
     "titulo404": "Página no encontrada · El Café de Loiss"
   },
   "formato": {
@@ -78,7 +78,8 @@
   "categorias": {
     "tostas": "Tostas",
     "cafeteria": "Cafetería",
-    "bolleria": "Bollería"
+    "bolleria": "Bollería",
+    "churros": "Churros"
   },
   "etiquetas": {
     "favorito": "Favorito"
@@ -92,35 +93,41 @@
     "cajaOficina": "Pedir presupuesto rápido"
   },
   "productos": {
-    "tosta-aguacate": {
-      "nombre": "Tosta con aguacate",
-      "descripcion": "Tosta de pan de hogaza con aguacate, tomate, sal y pimienta."
+    "tosta-aove": {
+      "nombre": "Tosta con AOVE"
     },
-    "tosta-mantequilla": {
+    "tosta-mantequilla-mermelada": {
       "nombre": "Tosta con mantequilla y mermelada"
     },
     "tosta-tradicional": {
       "nombre": "Tosta tradicional",
-      "descripcion": "Tomate, aceite, jamón serrano y queso."
+      "descripcion": "Pan tostado, tomate triturado y AOVE"
     },
-    "tosta-fitness": {
-      "nombre": "Tosta fitness",
-      "descripcion": "Tosta de pan de hogaza con tomate, aceite, jamón serrano, queso fresco y aguacate."
+    "tosta-serrana": {
+      "nombre": "Tosta serrana",
+      "descripcion": "Pan tostado, tomate triturado, jamón serrano y AOVE"
     },
     "tosta-gourmet": {
       "nombre": "Tosta gourmet",
-      "descripcion": "Tosta de pan de hogaza con tomate, aceite, jamón ibérico, queso curado y aguacate."
+      "descripcion": "Pan tostado, queso crema, nueces y miel"
+    },
+    "tosta-fitness": {
+      "nombre": "Tosta fitness",
+      "descripcion": "Pan tostado, tomate triturado, pavo y aguacate"
     },
     "tosta-tentacion": {
       "nombre": "Tosta tentación",
-      "descripcion": "Tosta de pan de hogaza con tomate, aceite, jamón serrano, queso brie y nueces."
+      "descripcion": "Pan tostado, nutella y fresa o plátano(según disponibilidad)"
     },
     "tosta-pecado-dulce": {
       "nombre": "Tosta pecado dulce",
-      "descripcion": "Tosta de pan de hogaza con crema de cacao, plátano y nueces."
+      "descripcion": "Pan tostado, nutella, nata montada y sirope"
+    },
+    "tapa-tortilla": {
+      "nombre": "Tapa de tortilla"
     },
     "cafe-solo": {
-      "nombre": "Café solo o espresso"
+      "nombre": "Café solo"
     },
     "cafe-cortado": {
       "nombre": "Café cortado"
@@ -128,41 +135,77 @@
     "cafe-con-leche": {
       "nombre": "Café con leche"
     },
-    "cafe-con-hielo": {
-      "nombre": "Café con hielo"
+    "cafe-solo-largo": {
+      "nombre": "Café solo largo"
     },
     "cafe-americano": {
       "nombre": "Café americano"
     },
+    "cafe-doble": {
+      "nombre": "Café doble"
+    },
+    "capuccino": {
+      "nombre": "Capuccino"
+    },
     "cafe-bombon": {
       "nombre": "Café bombón"
     },
-    "capuchino": {
-      "nombre": "Capuchino"
-    },
-    "cafe-descafeinado": {
-      "nombre": "Café descafeinado"
-    },
     "bombon-especial": {
-      "nombre": "Bombón especial"
+      "nombre": "Bombón especial",
+      "descripcion": "sirope de chocolate, pistacho o lotus",
+      "extra": "Topping extra + 1.00€"
+    },
+    "colacao": {
+      "nombre": "ColaCao"
+    },
+    "infusion-basica": {
+      "nombre": "Infusión básica",
+      "descripcion": "Manzanilla, tila, menta poleo, frutos del bosque, té verde o té rojo"
     },
     "infusion-premium": {
       "nombre": "Infusión premium"
     },
+    "te-helado": {
+      "nombre": "Té helado"
+    },
+    "zumo-naranja-natural": {
+      "nombre": "Zumo de naranja natural"
+    },
+    "chocolate-normal": {
+      "nombre": "Chocolate normal"
+    },
+    "chocolate-grande": {
+      "nombre": "Chocolate grande"
+    },
     "croissant": {
       "nombre": "Croissant"
     },
-    "napolitana": {
-      "nombre": "Napolitana"
+    "croissant-loiss": {
+      "nombre": "Croissant Loiss",
+      "descripcion": "A la planche con mantequilla y mermelada"
     },
-    "palmera": {
-      "nombre": "Palmera"
+    "croissant gourmet": {
+      "nombre": "Croissant gourmet",
+      "descripcion": "A la plancha con jamón y queso"
     },
     "donut": {
       "nombre": "Donut"
     },
-    "cookie": {
-      "nombre": "Cookie"
+    "napolitana": {
+      "nombre": "Napolitana"
+    },
+    "gofre": {
+      "nombre": "Gofre",
+      "extra": "Topping extra + 1.00€"
+    },
+    "unidad": {
+      "nombre": "Unidad"
+    },
+    "media-docena": {
+      "nombre": "Media docena"
+    },
+    "docena": {
+      "nombre": "Docena"
     }
   },
   "historia": {
@@ -212,12 +255,10 @@
     "lugar": "El Café de Loiss",
     "direccion": "Rúa Rosalía de Castro, 1, 15679 O Graxal, A Coruña",
     "horarioTitulo": "Horario habitual",
-    "martes": "Martes a Viernes",
-    "martesHora": "08:00 – 13:30",
+    "lunes": "Lunes a Viernes",
+    "lunesHora": "08:00 – 14:00 y 16:00 - 19:00",
     "finde": "Sábados y Domingos",
-    "findeHora": "08:30 – 14:00",
-    "lunes": "Lunes",
-    "lunesEstado": "Cerrado por descanso",
+    "findeHora": "09:00 – 14:00",
     "nota": "* Consulta horarios especiales en festivos en nuestro Instagram.",
     "mapaBoton": "Cómo llegar en Google Maps",
     "mapaTitulo": "Mapa de ubicación de El Café de Loiss en O Temple"
