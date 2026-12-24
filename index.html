@@ -32,7 +32,7 @@
       <nav class="navegacion" aria-label="" data-i18n-aria-label="nav.secciones">
         <a href="/#inicio" aria-current="page" data-i18n="nav.inicio"></a>
         <a href="/#encargos" data-i18n="nav.encargos"></a>
-        <a href="/#carta" data-i18n="nav.carta"></a>
+        <a href="/carta/" rel="noopener noreferrer" data-i18n="nav.carta"></a>
         <a href="/#nosotros" data-i18n="nav.nosotros"></a>
         <a class="navegacion__salvia" href="/#pet-friendly">
           <svg class="icono icono--xs" viewBox="0 0 24 24" aria-hidden="true">
@@ -62,7 +62,7 @@
       <div class="menu-movil__lista">
         <a class="enlace-movil" href="/#inicio" data-i18n="nav.inicio"></a>
         <a class="enlace-movil" href="/#encargos" data-i18n="nav.movilEncargos"></a>
-        <a class="enlace-movil" href="/#carta" data-i18n="nav.movilCarta"></a>
+        <a class="enlace-movil" href="/carta/" rel="noopener noreferrer" data-i18n="nav.movilCarta"></a>
         <a class="enlace-movil" href="/#nosotros" data-i18n="nav.movilNosotros"></a>
         <a class="enlace-movil enlace-movil--salvia" href="/#pet-friendly">
           <svg class="icono icono--sm" viewBox="0 0 24 24" aria-hidden="true">
@@ -101,7 +101,7 @@
                 data-i18n="hero.tituloAcento"></span><span data-i18n="hero.tituloFin"></span></h1>
             <p class="hero__parrafo" data-i18n="hero.parrafo"></p>
             <div class="hero__acciones">
-              <a class="boton boton--chocolate boton--bloque" href="/#carta">
+              <a class="boton boton--chocolate boton--bloque" href="/carta/" rel="noopener noreferrer">
                 <svg class="icono icono--sm" viewBox="0 0 24 24" aria-hidden="true">
                   <use href="/assets/images/iconos.svg#utensils"></use>
                 </svg>
@@ -231,25 +231,6 @@
             <p class="aviso__texto"><span data-i18n="encargos.avisoAntes"></span><strong
                 data-i18n="encargos.avisoDestacado"></strong><span data-i18n="encargos.avisoDespues"></span></p>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="carta" class="seccion seccion--carta">
-      <div class="contenedor contenedor--estrecho">
-        <div class="seccion__intro">
-          <span class="ceja" data-i18n="carta.ceja"></span>
-          <h2 class="seccion__titulo" data-i18n="carta.titulo"></h2>
-          <p class="seccion__texto" data-i18n="carta.texto"></p>
-        </div>
-
-        <div id="categorias" class="carta-pestanas" role="tablist" aria-label="" data-i18n-aria-label="carta.pestanas">
-        </div>
-
-        <div id="menu">
-          <noscript>
-            <p class="carta-vacia">La carta necesita JavaScript para mostrarse.</p>
-          </noscript>
         </div>
       </div>
     </section>
@@ -400,7 +381,6 @@
   </footer>
 
   <script type="module" src="/assets/js/sitio.js"></script>
-  <script type="module" src="/assets/js/menu.js"></script>
   <script type="module" src="/assets/js/mascotas.js"></script>
 </body>
 
