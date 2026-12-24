@@ -1,7 +1,11 @@
 /* Origen de los estilos.
-   El navegador no lee este archivo: `npm run build` genera public/assets/css/styles.css.
+   El navegador no lee este archivo: `npm run build` genera assets/css/styles.css.
    Las clases del HTML se definen aquí. No hay estilos en las páginas. */
-@import "tailwindcss" source("../public");
+@import "tailwindcss" source(none);
+@source "../index.html";
+@source "../404.html";
+@source "../carta";
+@source "../assets";
 
 @theme {
   --color-brand: #c87d32;

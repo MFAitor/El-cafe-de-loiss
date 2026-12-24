@@ -1,5 +1,5 @@
 /**
- * Pinta la carta a partir de public/data/productos.js.
+ * Pinta la carta a partir de data/productos.js.
  * Los textos visibles salen de locales/es.json.
  * Las clases visuales viven en src/input.css.
  */

@@ -1,6 +1,6 @@
 /**
  * Pinta la galería de la sección Pet Friendly.
- * Los datos viven en public/data/mascotas.js y las fotos en assets/images/mascotas.
+ * Los datos viven en data/mascotas.js y las fotos en assets/images/mascotas.
  * Los textos visibles salen de locales/es.json.
  */
 

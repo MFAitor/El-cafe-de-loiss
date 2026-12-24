@@ -9,7 +9,7 @@ Todavía no hay textos ni productos reales. La estructura ya se puede publicar e
 Hace falta un servidor local. Abrir el HTML con doble clic no funciona: el navegador bloquea los módulos de JavaScript en `file://`.
 
 ```bash
-python3 -m http.server 8080 --directory public
+python3 -m http.server 8080
 ```
 
 - Inicio: http://localhost:8080/
@@ -19,7 +19,7 @@ Python solo sirve los archivos. No compila los estilos.
 
 ## Estilos
 
-Tailwind está en `src/input.css`. El navegador usa el CSS ya generado en `public/assets/css/styles.css`.
+Tailwind está en `src/input.css`. El navegador usa el CSS ya generado en `assets/css/styles.css`.
 
 Cuando cambies clases en el HTML o en el JavaScript, vuelve a generar el CSS. Para eso hace falta Node.js 20 o superior:
 
@@ -32,7 +32,7 @@ npm run build
 
 ## Carta
 
-Los productos se editan solo en `public/data/productos.js`. La página lee esa lista, oculta los que tienen `disponible: false` y agrupa el resto por `categoria`.
+Los productos se editan solo en `data/productos.js`. La página lee esa lista, oculta los que tienen `disponible: false` y agrupa el resto por `categoria`.
 
 Un producto sin `imagen` (o con `null` o `""`) se muestra como ficha de texto, sin hueco de foto. El precio es un número en euros: `1.5` se muestra como `1,50 €`.
 
@@ -46,11 +46,12 @@ En el panel: **Workers & Pages → Create → Pages → Connect to Git**.
 | --- | --- |
 | Framework preset | None |
 | Build command | `npm run build` |
-| Build output directory | `public` |
+| Build output directory | `dist` |
+| Root directory | `/` |
 | Node.js | 22, mediante el archivo `.node-version` |
 
-Pages publica solo `public/`. `node_modules` y `src/` no forman parte del sitio.
+`npm run build` compila el CSS y copia la web a `dist/`. Pages publica solo esa carpeta. `node_modules`, `src/` y `resources/` no forman parte del sitio.
 
-`public/carta/index.html` responde en `/carta/`. Esa es la URL permanente del QR. Pages redirige `/carta/index.html` a `/carta/`.
+`index.html` está en la raíz del repositorio y es la página de inicio. `carta/index.html` responde en `/carta/`. Esa es la URL permanente del QR. Pages redirige `/carta/index.html` a `/carta/`.
 
-El archivo `public/404.html` evita que una ruta inexistente cargue la página de inicio.
+El archivo `404.html` evita que una ruta inexistente cargue la página de inicio.
